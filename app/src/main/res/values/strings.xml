@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">安桌理财</string>
+    
+    <string name="home">首页</string>
+    <string name="statistics">统计</string>
+    <string name="account">账户</string>
+    <string name="report">报表</string>
+    
+    <string name="income">收入</string>
+    <string name="expense">支出</string>
+    <string name="transfer">转账</string>
+    
+    <string name="add_income">记收入</string>
+    <string name="add_expense">记支出</string>
+    <string name="add_transfer">转账</string>
+    
+    <string name="total_income">总收入</string>
+    <string name="total_expense">总支出</string>
+    <string name="balance">结余</string>
+    
+    <string name="category">分类</string>
+    <string name="amount">金额</string>
+    <string name="date">日期</string>
+    <string name="account">账户</string>
+    <string name="remark">备注</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    
+    <string name="account_manage">账户管理</string>
+    <string name="add_account">添加账户</string>
+    <string name="edit_account">编辑账户</string>
+    <string name="account_name">账户名称</string>
+    <string name="initial_balance">初始余额</string>
+    <string name="account_type">账户类型</string>
+    
+    <string name="cash">现金</string>
+    <string name="bank_card">银行卡</string>
+    <string name="credit_card">信用卡</string>
+    <string name="alipay">支付宝</string>
+    <string name="wechat">微信</string>
+    <string name="other">其他</string>
+    
+    <string name="monthly_statistics">月度统计</string>
+    <string name="income_distribution">收入分布</string>
+    <string name="expense_distribution">支出分布</string>
+    
+    <string name="budget">预算</string>
+    <string name="budget_setting">预算设置</string>
+    <string name="monthly_budget">月度预算</string>
+    <string name="used_budget">已使用</string>
+    <string name="remaining_budget">剩余</string>
+    <string name="budget_warning">预算警告</string>
+    <string name="budget_exceeded">预算已超支</string>
+    
+    <string name="trend_analysis">趋势分析</string>
+    <string name="consumption_trend">消费趋势</string>
+    <string name="recent_months">近6个月</string>
+    
+    <string name="filter">筛选</string>
+    <string name="filter_by_account">按账户筛选</string>
+    <string name="filter_by_category">按分类筛选</string>
+    <string name="time_range">时间范围</string>
+    
+    <string name="details">明细</string>
+    <string name="no_data">暂无数据</string>
+    <string name="confirm_delete">确认删除？</string>
+    <string name="delete_success">删除成功</string>
+    <string name="save_success">保存成功</string>
+    
+    <string name="please_input_amount">请输入金额</string>
+    <string name="please_select_category">请选择分类</string>
+    <string name="please_select_account">请选择账户</string>
+    
+    <string name="total_balance">总余额</string>
+    <string name="recent_transactions">最近交易</string>
+    <string name="my_accounts">我的账户</string>
+    <string name="monthly_bar_chart">月度收支柱状图</string>
+    <string name="expense_pie_chart">支出饼图</string>
+    <string name="income_pie_chart">收入饼图</string>
+    <string name="expense_by_category">支出分类统计</string>
+    <string name="income_by_category">收入分类统计</string>
+    <string name="total_budget">总预算</string>
+    <string name="category_budget">分类预算</string>
+    <string name="six_month_trend">近6个月趋势</string>
+    <string name="monthly_summary">月度汇总</string>
+    <string name="transfer_to">转入账户</string>
+    <string name="please_input_remark">请输入备注</string>
+    <string name="please_input">请输入</string>
+    <string name="budget_amount">预算金额</string>
+</resources>
