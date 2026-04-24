@@ -5,8 +5,8 @@ import android.content.Context;
 import com.anzhuo.licai.data.dao.TransactionDAO;
 import com.anzhuo.licai.data.db.DatabaseHelper;
 import com.anzhuo.licai.data.model.Transaction;
+import com.anzhuo.licai.util.DateUtil;
 
-import java.util.Calendar;
 import java.util.List;
 
 public class TransactionController {
@@ -127,57 +127,26 @@ public class TransactionController {
     }
 
     public List<Transaction> getThisMonthTransactions() {
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.DAY_OF_MONTH, 1);
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        long startDate = calendar.getTimeInMillis();
-        
-        calendar.add(Calendar.MONTH, 1);
-        long endDate = calendar.getTimeInMillis();
-        
+        long startDate = DateUtil.getStartOfMonth();
+        long endDate = DateUtil.addMonths(startDate, 1);
         return transactionDAO.getByDateRange(startDate, endDate);
     }
 
     public List<Transaction> getTodayTransactions() {
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        long startDate = calendar.getTimeInMillis();
-        
-        calendar.add(Calendar.DAY_OF_MONTH, 1);
-        long endDate = calendar.getTimeInMillis();
-        
+        long startDate = DateUtil.getStartOfDay();
+        long endDate = DateUtil.addDays(startDate, 1);
         return transactionDAO.getByDateRange(startDate, endDate);
     }
 
     public double getThisMonthIncome() {
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.DAY_OF_MONTH, 1);
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        long startDate = calendar.getTimeInMillis();
-        
-        calendar.add(Calendar.MONTH, 1);
-        long endDate = calendar.getTimeInMillis();
-        
+        long startDate = DateUtil.getStartOfMonth();
+        long endDate = DateUtil.addMonths(startDate, 1);
         return transactionDAO.getTotalAmount(DatabaseHelper.TYPE_INCOME, startDate, endDate);
     }
 
     public double getThisMonthExpense() {
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.DAY_OF_MONTH, 1);
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        long startDate = calendar.getTimeInMillis();
-        
-        calendar.add(Calendar.MONTH, 1);
-        long endDate = calendar.getTimeInMillis();
-        
+        long startDate = DateUtil.getStartOfMonth();
+        long endDate = DateUtil.addMonths(startDate, 1);
         return transactionDAO.getTotalAmount(DatabaseHelper.TYPE_EXPENSE, startDate, endDate);
     }
 }

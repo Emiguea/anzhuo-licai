@@ -40,15 +40,9 @@ public class BudgetController {
         String month = getCurrentMonth();
         List<Budget> budgets = budgetDAO.getByMonth(month);
         
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.DAY_OF_MONTH, 1);
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        long startDate = calendar.getTimeInMillis();
-        
-        calendar.add(Calendar.MONTH, 1);
-        long endDate = calendar.getTimeInMillis();
+        long[] dateRange = getCurrentMonthDateRange();
+        long startDate = dateRange[0];
+        long endDate = dateRange[1];
         
         for (Budget budget : budgets) {
             double usedAmount = budgetDAO.calculateUsedAmount(budget.getCategoryId(), startDate, endDate);
@@ -66,17 +60,8 @@ public class BudgetController {
             return null;
         }
         
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.DAY_OF_MONTH, 1);
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        long startDate = calendar.getTimeInMillis();
-        
-        calendar.add(Calendar.MONTH, 1);
-        long endDate = calendar.getTimeInMillis();
-        
-        double usedAmount = budgetDAO.calculateUsedAmount(0, startDate, endDate);
+        long[] dateRange = getCurrentMonthDateRange();
+        double usedAmount = budgetDAO.calculateUsedAmount(0, dateRange[0], dateRange[1]);
         budget.setUsedAmount(usedAmount);
         
         return budget;
@@ -90,20 +75,26 @@ public class BudgetController {
             return null;
         }
         
+        long[] dateRange = getCurrentMonthDateRange();
+        double usedAmount = budgetDAO.calculateUsedAmount(categoryId, dateRange[0], dateRange[1]);
+        budget.setUsedAmount(usedAmount);
+        
+        return budget;
+    }
+
+    private long[] getCurrentMonthDateRange() {
         Calendar calendar = Calendar.getInstance();
         calendar.set(Calendar.DAY_OF_MONTH, 1);
         calendar.set(Calendar.HOUR_OF_DAY, 0);
         calendar.set(Calendar.MINUTE, 0);
         calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
         long startDate = calendar.getTimeInMillis();
         
         calendar.add(Calendar.MONTH, 1);
         long endDate = calendar.getTimeInMillis();
         
-        double usedAmount = budgetDAO.calculateUsedAmount(categoryId, startDate, endDate);
-        budget.setUsedAmount(usedAmount);
-        
-        return budget;
+        return new long[]{startDate, endDate};
     }
 
     public boolean checkBudgetWarning(long categoryId) {

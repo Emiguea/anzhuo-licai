@@ -6,8 +6,8 @@ import com.anzhuo.licai.data.dao.StatisticsDAO;
 import com.anzhuo.licai.data.db.DatabaseHelper;
 import com.anzhuo.licai.data.model.MonthSummary;
 import com.anzhuo.licai.data.model.StatisticsData;
+import com.anzhuo.licai.util.DateUtil;
 
-import java.util.Calendar;
 import java.util.List;
 
 public class StatisticsController {
@@ -18,58 +18,26 @@ public class StatisticsController {
     }
 
     public List<StatisticsData> getExpenseByCategoryThisMonth() {
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.DAY_OF_MONTH, 1);
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        long startDate = calendar.getTimeInMillis();
-        
-        calendar.add(Calendar.MONTH, 1);
-        long endDate = calendar.getTimeInMillis();
-        
+        long startDate = DateUtil.getStartOfMonth();
+        long endDate = DateUtil.addMonths(startDate, 1);
         return statisticsDAO.getByCategory(DatabaseHelper.TYPE_EXPENSE, startDate, endDate);
     }
 
     public List<StatisticsData> getIncomeByCategoryThisMonth() {
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.DAY_OF_MONTH, 1);
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        long startDate = calendar.getTimeInMillis();
-        
-        calendar.add(Calendar.MONTH, 1);
-        long endDate = calendar.getTimeInMillis();
-        
+        long startDate = DateUtil.getStartOfMonth();
+        long endDate = DateUtil.addMonths(startDate, 1);
         return statisticsDAO.getByCategory(DatabaseHelper.TYPE_INCOME, startDate, endDate);
     }
 
     public List<StatisticsData> getByAccountThisMonth() {
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.DAY_OF_MONTH, 1);
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        long startDate = calendar.getTimeInMillis();
-        
-        calendar.add(Calendar.MONTH, 1);
-        long endDate = calendar.getTimeInMillis();
-        
+        long startDate = DateUtil.getStartOfMonth();
+        long endDate = DateUtil.addMonths(startDate, 1);
         return statisticsDAO.getByAccount(startDate, endDate);
     }
 
     public List<StatisticsData> getByDayThisMonth() {
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.DAY_OF_MONTH, 1);
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        long startDate = calendar.getTimeInMillis();
-        
-        calendar.add(Calendar.MONTH, 1);
-        long endDate = calendar.getTimeInMillis();
-        
+        long startDate = DateUtil.getStartOfMonth();
+        long endDate = DateUtil.addMonths(startDate, 1);
         return statisticsDAO.getByDay(startDate, endDate);
     }
 
@@ -82,30 +50,14 @@ public class StatisticsController {
     }
 
     public double getThisMonthIncome() {
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.DAY_OF_MONTH, 1);
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        long startDate = calendar.getTimeInMillis();
-        
-        calendar.add(Calendar.MONTH, 1);
-        long endDate = calendar.getTimeInMillis();
-        
+        long startDate = DateUtil.getStartOfMonth();
+        long endDate = DateUtil.addMonths(startDate, 1);
         return statisticsDAO.getTotalIncome(startDate, endDate);
     }
 
     public double getThisMonthExpense() {
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.DAY_OF_MONTH, 1);
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        long startDate = calendar.getTimeInMillis();
-        
-        calendar.add(Calendar.MONTH, 1);
-        long endDate = calendar.getTimeInMillis();
-        
+        long startDate = DateUtil.getStartOfMonth();
+        long endDate = DateUtil.addMonths(startDate, 1);
         return statisticsDAO.getTotalExpense(startDate, endDate);
     }
 
